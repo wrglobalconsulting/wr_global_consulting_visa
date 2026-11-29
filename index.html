@@ -726,92 +726,155 @@ render();
 </style>
 </script>
  <script>
-/* === SWIPE MOBILE V4 - TRANSITION FLUIDE SANS FLASH === */
+/* === SWIPE INTERACTIF V5 - SUIT LE DOIGT === */
 document.addEventListener('DOMContentLoaded', () => {
   const sections = ['home', 'about', 'services', 'contact'];
-  let touchStartX = 0;
-  let touchStartY = 0;
-  let isSwiping = false;
-
   const mainElement = document.querySelector('main');
   if (!mainElement) return;
 
-  // On s'assure que le main a une position relative pour superposer les pages
-  mainElement.style.position = 'relative';
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let currentSection = null;
+  let targetSection = null;
+  let isSwiping = false;
+  let isAnimating = false;
+  let diffX = 0;
+  const width = window.innerWidth;
+
+  // On s'assure que le conteneur principal cache ce qui dépasse
+  mainElement.style.overflow = 'hidden';
 
   mainElement.addEventListener('touchstart', (e) => {
+    if (isAnimating) return; // On bloque si une animation est déjà en cours
+    
     touchStartX = e.changedTouches[0].screenX;
     touchStartY = e.changedTouches[0].screenY;
-    isSwiping = false; 
-  }, { passive: true });
-
-  mainElement.addEventListener('touchmove', (e) => {
-    const diffX = e.changedTouches[0].screenX - touchStartX;
-    const diffY = e.changedTouches[0].screenY - touchStartY;
-    if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 15) {
-      isSwiping = true;
-    }
-  }, { passive: true });
-
-  mainElement.addEventListener('touchend', (e) => {
-    if (!isSwiping) return;
-
-    const touchEndX = e.changedTouches[0].screenX;
-    const diffX = touchEndX - touchStartX;
-    if (Math.abs(diffX) < 60) return;
+    isSwiping = false;
+    diffX = 0;
 
     let currentIndex = sections.findIndex(id => 
       document.getElementById(id) && document.getElementById(id).classList.contains('active')
     );
+    
     if (currentIndex === -1) return;
+    currentSection = document.getElementById(sections[currentIndex]);
 
     const isRTL = document.documentElement.dir === 'rtl';
-    let nextIndex = currentIndex;
+    let nextIndex = null;
 
-    if (!isRTL) { 
-      if (diffX < 0) nextIndex = Math.min(currentIndex + 1, sections.length - 1); 
-      else nextIndex = Math.max(currentIndex - 1, 0); 
-    } else { 
-      if (diffX > 0) nextIndex = Math.min(currentIndex + 1, sections.length - 1); 
-      else nextIndex = Math.max(currentIndex - 1, 0); 
+    // On détermine la page cible en fonction de la direction du doigt
+    // (On le fait au toucher pour préparer la page à glisser)
+    const testX = e.changedTouches[0].screenX; 
+    // On ne peut pas savoir la direction au touchstart, on prépare juste la section
+  }, { passive: true });
+
+  mainElement.addEventListener('touchmove', (e) => {
+    if (isAnimating || !currentSection) return;
+
+    const currentX = e.changedTouches[0].screenX;
+    const currentY = e.changedTouches[0].screenY;
+    const dX = currentX - touchStartX;
+    const dY = currentY - touchStartY;
+
+    if (!isSwiping && Math.abs(dX) > Math.abs(dY) && Math.abs(dX) > 15) {
+      isSwiping = true;
+      // On identifie la page cible dès qu'on sait qu'on swipe
+      let currentIndex = sections.indexOf(currentSection.id);
+      const isRTL = document.documentElement.dir === 'rtl';
+      let nextIndex = currentIndex;
+
+      if (!isRTL) {
+        if (dX < 0) nextIndex = Math.min(currentIndex + 1, sections.length - 1);
+        else nextIndex = Math.max(currentIndex - 1, 0);
+      } else {
+        if (dX > 0) nextIndex = Math.min(currentIndex + 1, sections.length - 1);
+        else nextIndex = Math.max(currentIndex - 1, 0);
+      }
+
+      if (nextIndex !== currentIndex) {
+        targetSection = document.getElementById(sections[nextIndex]);
+        // On prépare la page cible
+        targetSection.style.display = 'flex';
+        targetSection.style.position = 'absolute';
+        targetSection.style.top = '0';
+        targetSection.style.left = '0';
+        targetSection.style.width = '100%';
+        targetSection.style.height = '100%';
+        targetSection.style.zIndex = '10';
+        targetSection.style.transition = 'none';
+        targetSection.style.opacity = '1';
+      } else {
+        targetSection = null;
+      }
     }
 
-    if (nextIndex !== currentIndex) {
-      const targetId = sections[nextIndex];
-      const targetSection = document.getElementById(targetId);
-      const currentSection = document.getElementById(sections[currentIndex]);
-
-      // 1. On prépare la NOUVELLE page (invisible, sur le côté)
-      targetSection.style.display = 'flex'; // On la force à s'afficher
-      targetSection.style.position = 'absolute';
-      targetSection.style.top = '0';
-      targetSection.style.left = '0';
-      targetSection.style.width = '100%';
-      targetSection.style.zIndex = '10';
-      targetSection.style.opacity = '0';
-      targetSection.style.transform = diffX < 0 ? 'translateX(100%)' : 'translateX(-100%)';
-      targetSection.style.transition = 'none';
-
-      // 2. On force le navigateur à prendre en compte ces styles
-      targetSection.offsetHeight;
-
-      // 3. On lance l'animation glissante et fluide
-      targetSection.style.transition = 'transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.35s ease';
-      targetSection.style.transform = 'translateX(0)';
-      targetSection.style.opacity = '1';
-
-      // 4. Une fois l'animation terminée, on appelle ta fonction pour remettre tout en ordre
-      setTimeout(() => {
-        if (typeof showPanel === 'function') {
-          showPanel(targetId);
+    if (isSwiping && targetSection) {
+      // On fait suivre la page au doigt (avec une petite résistance)
+      const moveX = dX * 0.8; 
+      
+      // On limite le mouvement à la largeur de l'écran
+      if (!isRTL) {
+        if (dX < 0) {
+          if (moveX < -width) return;
+          targetSection.style.transform = `translateX(${width + moveX}px)`;
+        } else {
+          if (moveX > width) return;
+          targetSection.style.transform = `translateX(${-width + moveX}px)`;
         }
-        // On nettoie les styles temporaires
-        targetSection.style.position = '';
-        targetSection.style.zIndex = '';
-        targetSection.style.transform = '';
-        targetSection.style.opacity = '';
-        targetSection.style.transition = '';
-      }, 360);
+      }
+    }
+  }, { passive: true });
+
+  mainElement.addEventListener('touchend', (e) => {
+    if (!isSwiping || !targetSection || isAnimating) return;
+
+    const currentX = e.changedTouches[0].screenX;
+    diffX = currentX - touchStartX;
+    const threshold = width * 0.3; // Seuil de 30% de l'écran pour valider
+    const isRTL = document.documentElement.dir === 'rtl';
+
+    // On détermine si on valide ou si on annule
+    let shouldValidate = false;
+    if (!isRTL) {
+      if (diffX < 0 && Math.abs(diffX) > threshold) shouldValidate = true;
+      if (diffX > 0 && Math.abs(diffX) > threshold) shouldValidate = true;
+    } else {
+      if (diffX > 0 && Math.abs(diffX) > threshold) shouldValidate = true;
+      if (diffX < 0 && Math.abs(diffX) > threshold) shouldValidate = true;
+    }
+
+    isAnimating = true;
+    targetSection.style.transition = 'transform 0.35s cubic-bezier(0.25, 1, 0.5, 1)';
+
+    if (shouldValidate) {
+      // La page termine sa course
+      targetSection.style.transform = 'translateX(0)';
+      
+      setTimeout(() => {
+        // On valide la navigation via ta fonction
+        if (typeof showPanel === 'function') {
+          showPanel(targetSection.id);
+        }
+        // Nettoyage
+        targetSection.style = ''; 
+        targetSection = null;
+        currentSection = null;
+        isSwiping = false;
+        isAnimating = false;
+      }, 350);
+    } else {
+      // La page revient à sa place
+      const returnPos = diffX < 0 ? width : -width;
+      targetSection.style.transform = `translateX(${returnPos}px)`;
+      
+      setTimeout(() => {
+        targetSection.style.display = 'none';
+        targetSection.style = '';
+        targetSection = null;
+        currentSection = null;
+        isSwiping = false;
+        isAnimating = false;
+      }, 350);
     }
   }, { passive: true });
 });
