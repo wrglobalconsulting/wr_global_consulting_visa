@@ -800,7 +800,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const diffY = currentY - startY;
 
     // On ne glisse que si le geste est majoritairement horizontal
-    if(Math.abs(diffX) > Math.abs(diffY)) {
+    if(Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 10) {
       e.preventDefault(); // Bloque le scroll vertical natif
       
       const baseTranslate = -currentIndex * window.innerWidth;
