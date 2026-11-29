@@ -730,7 +730,20 @@ const sel=document.getElementById('c-service');const old=sel.value;sel.innerHTML
 document.getElementById('menuToggle').textContent='☰';document.getElementById('mobileNav').innerHTML='';
 }
 const panelIds=['home','about','services','contact'];
-function showPanel(id){if(!panelIds.includes(id))id='home';document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));history.replaceState(null,'','#'+id);}
+function showPanel(id){
+  if(!panelIds.includes(id)) id='home';
+  const index = panelIds.indexOf(id);
+  
+  // On fait glisser le conteneur
+  const container = document.getElementById('swipe-container');
+  if(container) {
+    container.style.transform = `translateX(-${index * 25}%)`;
+  }
+  
+  // On garde la gestion du menu
+  document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));
+  history.replaceState(null,'','#'+id);
+}
 document.querySelectorAll('.nav a,.brand[href="#home"],.hero a[href="#services"],.service-card a').forEach(a=>a.addEventListener('click',e=>{const id=(a.getAttribute('href')||'').slice(1);if(panelIds.includes(id)){e.preventDefault();showPanel(id)}}));
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;localStorage.setItem('siteLanguage',lang);render()}));
 document.getElementById('c-service').addEventListener('change',e=>{const d=DATA[lang];document.getElementById('serviceName').value=e.target.value==='other'?d.other:e.target.value!==''?d.services[+e.target.value][0]:''});
