@@ -725,8 +725,8 @@ render();
 #mobileNav{position:absolute;top:100%;left:0;right:0;padding:24px 24px 40px;background:#0b1a33f5;border-top:1px solid #c8a96a33;backdrop-filter:blur(18px);min-height:calc(100dvh - 65px)}#mobileNav[hidden]{display:none}#mobileNav a{display:flex;justify-content:space-between;align-items:center;padding:19px 0;border-bottom:1px solid #c8a96a33;font:28px var(--display)}#mobileNav span{font:12px var(--body);color:var(--gold)}
 </style>
 </script>
-  <script>
-/* === SWIPE MOBILE SÉCURISÉ ET VALIDÉ === */
+ <script>
+/* === SWIPE MOBILE V4 - TRANSITION FLUIDE SANS FLASH === */
 document.addEventListener('DOMContentLoaded', () => {
   const sections = ['home', 'about', 'services', 'contact'];
   let touchStartX = 0;
@@ -734,15 +734,10 @@ document.addEventListener('DOMContentLoaded', () => {
   let isSwiping = false;
 
   const mainElement = document.querySelector('main');
-  if (!mainElement) return; // Sécurité si main n'existe pas
+  if (!mainElement) return;
 
-  // 1. On injecte l'animation une seule fois dans le head
-  const styleAnim = document.createElement('style');
-  styleAnim.innerHTML = `
-    @keyframes slideInFromRight { from { opacity: 0; transform: translateX(25px); } to { opacity: 1; transform: translateX(0); } }
-    @keyframes slideInFromLeft { from { opacity: 0; transform: translateX(-25px); } to { opacity: 1; transform: translateX(0); } }
-  `;
-  document.head.appendChild(styleAnim);
+  // On s'assure que le main a une position relative pour superposer les pages
+  mainElement.style.position = 'relative';
 
   mainElement.addEventListener('touchstart', (e) => {
     touchStartX = e.changedTouches[0].screenX;
@@ -753,8 +748,6 @@ document.addEventListener('DOMContentLoaded', () => {
   mainElement.addEventListener('touchmove', (e) => {
     const diffX = e.changedTouches[0].screenX - touchStartX;
     const diffY = e.changedTouches[0].screenY - touchStartY;
-    
-    // On ne déclenche le swipe que si le geste est majoritairement horizontal
     if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 15) {
       isSwiping = true;
     }
@@ -765,52 +758,64 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const touchEndX = e.changedTouches[0].screenX;
     const diffX = touchEndX - touchStartX;
-
-    // Seuil de 60px pour être sûr que c'est un vrai swipe
     if (Math.abs(diffX) < 60) return;
 
     let currentIndex = sections.findIndex(id => 
       document.getElementById(id) && document.getElementById(id).classList.contains('active')
     );
-    
     if (currentIndex === -1) return;
 
-    // Gestion de la direction (inversée pour l'arabe)
     const isRTL = document.documentElement.dir === 'rtl';
     let nextIndex = currentIndex;
 
-    if (!isRTL) { // Français (LTR)
-      if (diffX < 0) nextIndex = Math.min(currentIndex + 1, sections.length - 1); // Swipe gauche
-      else nextIndex = Math.max(currentIndex - 1, 0); // Swipe droite
-    } else { // Arabe (RTL)
-      if (diffX > 0) nextIndex = Math.min(currentIndex + 1, sections.length - 1); // Swipe droite
-      else nextIndex = Math.max(currentIndex - 1, 0); // Swipe gauche
+    if (!isRTL) { 
+      if (diffX < 0) nextIndex = Math.min(currentIndex + 1, sections.length - 1); 
+      else nextIndex = Math.max(currentIndex - 1, 0); 
+    } else { 
+      if (diffX > 0) nextIndex = Math.min(currentIndex + 1, sections.length - 1); 
+      else nextIndex = Math.max(currentIndex - 1, 0); 
     }
 
     if (nextIndex !== currentIndex) {
       const targetId = sections[nextIndex];
       const targetSection = document.getElementById(targetId);
+      const currentSection = document.getElementById(sections[currentIndex]);
 
-      // On appelle ta fonction d'affichage existante
-      if (typeof showPanel === 'function') {
-        showPanel(targetId);
-      }
+      // 1. On prépare la NOUVELLE page (invisible, sur le côté)
+      targetSection.style.display = 'flex'; // On la force à s'afficher
+      targetSection.style.position = 'absolute';
+      targetSection.style.top = '0';
+      targetSection.style.left = '0';
+      targetSection.style.width = '100%';
+      targetSection.style.zIndex = '10';
+      targetSection.style.opacity = '0';
+      targetSection.style.transform = diffX < 0 ? 'translateX(100%)' : 'translateX(-100%)';
+      targetSection.style.transition = 'none';
 
-      // On applique l'animation APRES l'affichage pour contourner le display:none
-      targetSection.style.animation = 'none';
-      targetSection.offsetHeight; // Force le navigateur à recalculer (reflow)
+      // 2. On force le navigateur à prendre en compte ces styles
+      targetSection.offsetHeight;
 
-      if (!isRTL) {
-        // Si on va vers la droite, la page vient de la droite
-        targetSection.style.animation = diffX < 0 ? 'slideInFromRight 0.4s ease-out' : 'slideInFromLeft 0.4s ease-out';
-      } else {
-        // Si on est en arabe, on inverse
-        targetSection.style.animation = diffX > 0 ? 'slideInFromLeft 0.4s ease-out' : 'slideInFromRight 0.4s ease-out';
-      }
+      // 3. On lance l'animation glissante et fluide
+      targetSection.style.transition = 'transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.35s ease';
+      targetSection.style.transform = 'translateX(0)';
+      targetSection.style.opacity = '1';
+
+      // 4. Une fois l'animation terminée, on appelle ta fonction pour remettre tout en ordre
+      setTimeout(() => {
+        if (typeof showPanel === 'function') {
+          showPanel(targetId);
+        }
+        // On nettoie les styles temporaires
+        targetSection.style.position = '';
+        targetSection.style.zIndex = '';
+        targetSection.style.transform = '';
+        targetSection.style.opacity = '';
+        targetSection.style.transition = '';
+      }, 360);
     }
   }, { passive: true });
 });
-  </script>
+</script>
 </body>
 </html>
 
