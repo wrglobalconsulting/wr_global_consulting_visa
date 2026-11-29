@@ -816,7 +816,7 @@ document.addEventListener('DOMContentLoaded', () => {
     isDragging = false;
     
     const movedBy = currentTranslate - (-currentIndex * window.innerWidth);
-    const threshold = window.innerWidth / 4; // Seuil de 25% pour valider
+    const threshold = window.innerWidth / 8; // Seuil réduit à 12.5% pour être plus sensible
 
     let newIndex = currentIndex;
 
