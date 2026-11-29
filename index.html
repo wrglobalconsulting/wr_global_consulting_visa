@@ -804,7 +804,7 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault(); // Bloque le scroll vertical natif
       
       const baseTranslate = -currentIndex * window.innerWidth;
-      currentTranslate = baseTranslate + diffX;
+currentTranslate = baseTranslate + (diffX * 1.5); // Multiplicateur pour que la page suive mieux le doigt
       
       // On applique le mouvement 1:1 (le rail suit le doigt)
       container.style.transform = `translateX(${currentTranslate}px)`;
