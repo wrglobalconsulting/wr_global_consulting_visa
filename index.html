@@ -774,12 +774,10 @@ document.addEventListener('DOMContentLoaded', () => {
   let isDragging = false;
   let currentTranslate = 0;
   
-  // On empêche le comportement natif de scroll horizontal
   mainElement.style.overflow = 'hidden';
   container.style.touchAction = 'pan-y';
 
   mainElement.addEventListener('touchstart', (e) => {
-    // On récupère l'index de la page actuelle via le menu
     const activeLink = document.querySelector('.nav a.active');
     if(activeLink) {
       const id = activeLink.getAttribute('href').replace('#', '');
@@ -789,7 +787,7 @@ document.addEventListener('DOMContentLoaded', () => {
     startX = e.touches[0].clientX;
     startY = e.touches[0].clientY;
     isDragging = true;
-    container.style.transition = 'none'; // Désactive l'animation pendant le drag
+    container.style.transition = 'none';
   }, { passive: true });
 
   mainElement.addEventListener('touchmove', (e) => {
@@ -800,41 +798,37 @@ document.addEventListener('DOMContentLoaded', () => {
     const diffX = currentX - startX;
     const diffY = currentY - startY;
 
-    // On ne glisse que si le geste est majoritairement horizontal
     if(Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 10) {
-      e.preventDefault(); // Bloque le scroll vertical natif
+      e.preventDefault();
       
       const baseTranslate = -currentIndex * window.innerWidth;
-currentTranslate = baseTranslate + (diffX * 1.5); // Multiplicateur pour que la page suive mieux le doigt
+      currentTranslate = baseTranslate + diffX;
       
-      // On applique le mouvement 1:1 (le rail suit le doigt)
       container.style.transform = `translateX(${currentTranslate}px)`;
     }
   }, { passive: false });
 
   mainElement.addEventListener('touchend', () => {
-  if(!isDragging) return;
-  isDragging = false;
-  
-  const movedBy = currentTranslate - (-currentIndex * window.innerWidth);
-  const threshold = window.innerWidth / 5; // Seuil réduit à 20%
+    if(!isDragging) return;
+    isDragging = false;
+    
+    const movedBy = currentTranslate - (-currentIndex * window.innerWidth);
+    const threshold = window.innerWidth / 4;
 
-  let newIndex = currentIndex;
+    let newIndex = currentIndex;
 
-  if(movedBy < -threshold && currentIndex < pages.length - 1) newIndex++;
-  else if(movedBy > threshold && currentIndex > 0) newIndex--;
+    if(movedBy < -threshold && currentIndex < pages.length - 1) newIndex++;
+    else if(movedBy > threshold && currentIndex > 0) newIndex--;
 
-  // On force le conteneur à se caler sur la bonne page
-  container.style.transition = 'transform 0.3s cubic-bezier(0.25, 1, 0.5, 1)';
-  
-  // On utilise le pourcentage du rail (25%) pour un calage parfait
-  container.style.transform = `translateX(-${newIndex * 25}%)`;
-  
-  // Mise à jour du menu
-  if(typeof showPanel === 'function') {
-    showPanel(['home', 'about', 'services', 'contact'][newIndex]);
-  }
+    container.style.transition = 'transform 0.3s cubic-bezier(0.25, 1, 0.5, 1)';
+    container.style.transform = `translateX(-${newIndex * 25}%)`;
+    
+    if(typeof showPanel === 'function') {
+      showPanel(['home', 'about', 'services', 'contact'][newIndex]);
+    }
+  });
 });
+</script>
 </script>
 </body>
 </html>
