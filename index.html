@@ -724,6 +724,83 @@ render();
 <style>
 #mobileNav{position:absolute;top:100%;left:0;right:0;padding:24px 24px 40px;background:#0b1a33f5;border-top:1px solid #c8a96a33;backdrop-filter:blur(18px);min-height:calc(100dvh - 65px)}#mobileNav[hidden]{display:none}#mobileNav a{display:flex;justify-content:space-between;align-items:center;padding:19px 0;border-bottom:1px solid #c8a96a33;font:28px var(--display)}#mobileNav span{font:12px var(--body);color:var(--gold)}
 </style>
+  <script>
+/* === SWIPE HORIZONTAL MOBILE SMOOTH === */
+document.addEventListener('DOMContentLoaded', () => {
+  const sections = ['home', 'about', 'services', 'contact'];
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let isSwiping = false;
+  
+  // On cible le conteneur principal
+  const mainElement = document.querySelector('main');
+
+  mainElement.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+    touchStartY = e.changedTouches[0].screenY;
+    isSwiping = false; 
+  }, { passive: true });
+
+  mainElement.addEventListener('touchmove', (e) => {
+    const diffX = e.changedTouches[0].screenX - touchStartX;
+    const diffY = e.changedTouches[0].screenY - touchStartY;
+    
+    // Détection du geste horizontal (plus horizontal que vertical)
+    if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 10) {
+      isSwiping = true;
+    }
+  }, { passive: true });
+
+  mainElement.addEventListener('touchend', (e) => {
+    if (!isSwiping) return;
+
+    const touchEndX = e.changedTouches[0].screenX;
+    const diffX = touchEndX - touchStartX;
+
+    // Seuil de 50px pour déclencher (évite les clics accidentels)
+    if (Math.abs(diffX) < 50) return;
+
+    // Récupérer l'index de la section actuelle
+    let currentIndex = sections.findIndex(id => 
+      document.getElementById(id).classList.contains('active')
+    );
+    
+    if (currentIndex === -1) return;
+
+    let nextIndex = currentIndex;
+
+    if (diffX < 0) {
+      // Glisser vers la gauche -> Section suivante
+      nextIndex = Math.min(currentIndex + 1, sections.length - 1);
+    } else {
+      // Glisser vers la droite -> Section précédente
+      nextIndex = Math.max(currentIndex - 1, 0);
+    }
+
+    if (nextIndex !== currentIndex) {
+      const targetId = sections[nextIndex];
+      const targetSection = document.getElementById(targetId);
+      
+      // 1. On prépare l'animation d'entrée (invisible et décalée)
+      targetSection.style.transition = 'none';
+      targetSection.style.opacity = '0';
+      targetSection.style.transform = diffX < 0 ? 'translateX(20px)' : 'translateX(-20px)';
+
+      // 2. On affiche la nouvelle section via TA fonction showPanel()
+      if (typeof showPanel === 'function') {
+        showPanel(targetId);
+      }
+
+      // 3. On lance l'animation d'apparition fluide
+      requestAnimationFrame(() => {
+        targetSection.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+        targetSection.style.opacity = '1';
+        targetSection.style.transform = 'translateX(0)';
+      });
+    }
+  }, { passive: true });
+});
+</script>
 </body>
 </html>
 
