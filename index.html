@@ -813,26 +813,27 @@ currentTranslate = baseTranslate + (diffX * 1.5); // Multiplicateur pour que la 
   }, { passive: false });
 
   mainElement.addEventListener('touchend', () => {
-    if(!isDragging) return;
-    isDragging = false;
-    
-    const movedBy = currentTranslate - (-currentIndex * window.innerWidth);
-    const threshold = window.innerWidth / 8; // Seuil réduit à 12.5% pour être plus sensible
+  if(!isDragging) return;
+  isDragging = false;
+  
+  const movedBy = currentTranslate - (-currentIndex * window.innerWidth);
+  const threshold = window.innerWidth / 5; // Seuil réduit à 20%
 
-    let newIndex = currentIndex;
+  let newIndex = currentIndex;
 
-    if(movedBy < -threshold && currentIndex < pages.length - 1) newIndex++;
-    else if(movedBy > threshold && currentIndex > 0) newIndex--;
+  if(movedBy < -threshold && currentIndex < pages.length - 1) newIndex++;
+  else if(movedBy > threshold && currentIndex > 0) newIndex--;
 
-    // Animation de retour ou de validation
-    container.style.transition = 'transform 0.3s cubic-bezier(0.25, 1, 0.5, 1)';
-    container.style.transform = `translateX(-${newIndex * 25}%)`;
-    
-    // Mise à jour du menu
-    if(typeof showPanel === 'function') {
-      showPanel(['home', 'about', 'services', 'contact'][newIndex]);
-    }
-  });
+  // On force le conteneur à se caler sur la bonne page
+  container.style.transition = 'transform 0.3s cubic-bezier(0.25, 1, 0.5, 1)';
+  
+  // On utilise le pourcentage du rail (25%) pour un calage parfait
+  container.style.transform = `translateX(-${newIndex * 25}%)`;
+  
+  // Mise à jour du menu
+  if(typeof showPanel === 'function') {
+    showPanel(['home', 'about', 'services', 'contact'][newIndex]);
+  }
 });
 </script>
 </body>
