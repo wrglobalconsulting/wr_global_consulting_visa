@@ -775,7 +775,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const dX = currentX - touchStartX;
     const dY = currentY - touchStartY;
 
-    if (!isSwiping && Math.abs(dX) > Math.abs(dY) && Math.abs(dX) > 15) {
+    if (!isSwiping && Math.abs(dX) > Math.abs(dY) && Math.abs(dX) > 8) {
       isSwiping = true;
       let currentIndex = sections.indexOf(currentSection.id);
       const isRTL = document.documentElement.dir === 'rtl';
