@@ -852,7 +852,7 @@ targetSection.style.transition = 'transform 0.18s cubic-bezier(0.22, 1, 0.36, 1)
         currentSection = null;
         isSwiping = false;
         isAnimating = false;
-      }, 350);
+      }, 180);
     } else {
       const returnPos = diffX < 0 ? width : -width;
       targetSection.style.transform = `translateX(${returnPos}px)`;
@@ -864,7 +864,7 @@ targetSection.style.transition = 'transform 0.18s cubic-bezier(0.22, 1, 0.36, 1)
         currentSection = null;
         isSwiping = false;
         isAnimating = false;
-      }, 350);
+      }, 180);
     }
   }, { passive: true });
 });
