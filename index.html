@@ -353,7 +353,17 @@ main>section>.wrap{width:min(1180px,calc(100% - 48px));max-height:100%;margin:au
 .about .values li{background:var(--navy)!important;color:var(--pearl)!important}
 .about .values p{color:#fdfbf6a6!important}
 .about .about-grid{grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:7%;}
-.about-photo img{max-height:52vh;aspect-ratio:4/3}
+.about-photo img{max-height:52vh;aspect-ratio:4/3}@media (min-width: 701px) {
+  .about-photo picture {
+    display: block;
+    width: 100%;
+  }
+
+  .about-photo picture img {
+    display: block;
+    width: 100%;
+  }
+  }
 .about .seal{width:112px;height:112px}
 .about-copy{padding-top:0}
 .about h2,.section-title{font-size:clamp(30px,4vw,52px);margin:12px 0}
