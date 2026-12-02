@@ -421,6 +421,15 @@ header.scrolled{padding:12px 0}
     0 3px 10px rgba(0, 0, 0, 0.2),
     0 0 12px rgba(200, 169, 106, 0.12);
 }
+  /* Navigation : libellés plus lisibles et fond actif assorti au bouton FR */
+.nav a {
+  font-weight: 600;
+}
+
+.nav a.active,
+.nav a.active:hover {
+  background: linear-gradient(120deg, var(--gold-light), var(--gold));
+}
   .lang{flex:none}
 main{
   height:100svh;
