@@ -879,6 +879,23 @@ render();
 </script>
 <style>
 #mobileNav{position:absolute;top:100%;left:0;right:0;padding:24px 24px 40px;background:#0b1a33f5;border-top:1px solid #c8a96a33;backdrop-filter:blur(18px);min-height:calc(100dvh - 65px)}#mobileNav[hidden]{display:none}#mobileNav a{display:flex;justify-content:space-between;align-items:center;padding:19px 0;border-bottom:1px solid #c8a96a33;font:28px var(--display)}#mobileNav span{font:12px var(--body);color:var(--gold)}
+/* === NOUVEAU FOND ACCUEIL === */
+#home.hero {
+  background-color: #050a14 !important; /* Le bleu nuit très foncé */
+  background-image: none !important;
+}
+
+/* On cache l'image de fond et les anciens dégradés */
+#home .hero-bg,
+#home.hero:before,
+#home.hero:after {
+  display: none !important;
+}
+
+/* On applique la même couleur derrière le logo pour effacer les bords du PNG */
+#home .wrap > img:first-child {
+  background-color: #050a14 !important;
+}
 </style>
 <script>
 /* === SWIPE INTERACTIF V5 - SUIT LE DOIGT === */
