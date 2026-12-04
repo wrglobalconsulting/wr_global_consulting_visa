@@ -879,22 +879,48 @@ render();
 </script>
 <style>
 #mobileNav{position:absolute;top:100%;left:0;right:0;padding:24px 24px 40px;background:#0b1a33f5;border-top:1px solid #c8a96a33;backdrop-filter:blur(18px);min-height:calc(100dvh - 65px)}#mobileNav[hidden]{display:none}#mobileNav a{display:flex;justify-content:space-between;align-items:center;padding:19px 0;border-bottom:1px solid #c8a96a33;font:28px var(--display)}#mobileNav span{font:12px var(--body);color:var(--gold)}
-/* === NOUVEAU FOND ACCUEIL === */
-#home.hero {
-  background-color: #050a14 !important; /* Le bleu nuit très foncé */
+/* === FOND GLOBAL ET PIED DE PAGE FIXE (SANS BOUGER LE LOGO) === */
+
+/* 1. On force le fond bleu nuit très foncé partout (html, body, main, et accueil) */
+html, body, main, main > section#home.active {
+  background-color: #050a14 !important;
   background-image: none !important;
 }
 
-/* On cache l'image de fond et les anciens dégradés */
-#home .hero-bg,
-#home.hero:before,
-#home.hero:after {
-  display: none !important;
+/* 2. La page d'accueil prend EXACTEMENT la hauteur de l'écran */
+main > section#home.active {
+  height: 100svh !important;
+  min-height: 100svh !important;
+  position: relative !important;
+  padding-bottom: 0 !important;
+  overflow: hidden !important;
 }
 
-/* On applique la même couleur derrière le logo pour effacer les bords du PNG */
-#home .wrap > img:first-child {
-  background-color: #050a14 !important;
+/* 3. On place le texte "SAOULA..." tout en bas de l'écran */
+#home .based {
+  position: absolute !important;
+  bottom: 15px !important; /* Colle le texte à 15px du bord inférieur de l'écran */
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-top: none !important; /* Enlève la ligne grise */
+  display: flex !important;
+  justify-content: center !important;
+  z-index: 10 !important;
+}
+
+/* 4. On s'assure que le texte reste bien centré */
+#home .based span {
+  display: block !important;
+  text-align: center !important;
+}
+
+/* 5. On empêche le conteneur du texte de pousser le logo ou de créer un vide */
+#home .hero-content {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
 }
 </style>
 <script>
