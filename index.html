@@ -1136,7 +1136,7 @@ function scrollDossierTo(elementId) {
 }
 window.selectCountry = function(key) { currentCountry = key; currentProfile = null; currentVisaType = null; renderDossier(); scrollDossierTo('profileStep'); }
 window.selectProfile = function(key) { currentProfile = key; currentVisaType = null; renderDossier(); scrollDossierTo('visaTypeStep'); }
-window.selectVisaType = function(key) { currentVisaType = key; renderDossier(); }
+window.selectVisaType = function(key) { currentVisaType = key; renderDossier(); scrollDossierTo('documentsResult'); }
 renderDossier();
 </script>
 <script>
