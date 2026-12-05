@@ -801,7 +801,47 @@ html[dir="rtl"] .contact .route > div:last-child {
  <ol class="values" id="values"></ol></div>
 </div></section>
 <section class="services" id="services"><div class="wrap"><div class="services-head"><div><p class="kicker" data-t="servicesKicker">Nos services</p><h2 class="section-title" data-t="servicesTitle">Six services pour un départ serein</h2></div><p data-t="servicesIntro">De la prise de rendez-vous à l’assurance, chaque démarche est prise en charge par la même équipe.</p></div><div class="hairline" style="margin-top:42px;opacity:.6"></div><ul class="service-grid" id="serviceGrid"></ul></div></section>
-<section class="contact" id="contact"><div class="wrap"><p class="kicker" data-t="contactKicker">Contact</p><h2 class="section-title" data-t="contactTitle">Parlons de votre prochain départ</h2><p class="contact-intro" data-t="contactIntro">Appelez-nous, écrivez-nous sur WhatsApp ou laissez un message : nous vous recontactons pour étudier votre projet.</p>
+<section class="dossier" id="dossier"><div class="wrap">
+  <p class="kicker" data-t="dossierKicker">Dossier Visa</p>
+  <h2 class="section-title" data-t="dossierTitle">Préparez votre dossier</h2>
+  <p class="contact-intro" data-t="dossierIntro">Sélectionnez votre destination pour connaître les conditions et les documents à fournir.</p>
+
+  <div class="dossier-container">
+    <!-- ÉTAPE 1 : PAYS -->
+    <div class="dossier-step">
+      <h3 class="dossier-subtitle" data-t="step1">1. Votre destination</h3>
+      <div class="guide-options" id="countryOptions"></div>
+    </div>
+
+    <!-- ÉTAPE 1.5 : INFO PAYS -->
+    <div class="dossier-info-pays" id="countryInfo" style="display:none;"></div>
+
+    <!-- ÉTAPE 2 : PROFIL -->
+    <div class="dossier-step" id="profileStep" style="display:none;">
+      <h3 class="dossier-subtitle" data-t="step2">2. Votre profil</h3>
+      <div class="guide-options" id="profileOptions"></div>
+    </div>
+
+    <!-- ÉTAPE 3 : TYPE DE VISA -->
+    <div class="dossier-step" id="visaTypeStep" style="display:none;">
+      <h3 class="dossier-subtitle" data-t="step3">3. Type de visa</h3>
+      <div class="guide-options" id="visaTypeOptions"></div>
+    </div>
+
+    <!-- ÉTAPE 4 : DOCUMENTS -->
+    <div class="dossier-result" id="documentsResult" style="display:none;">
+      <h3 class="dossier-subtitle" data-t="step4">Documents requis</h3>
+      <ul class="doc-list" id="docList"></ul>
+      <div class="guide-disclaimer">
+        <p>
+          <span data-t="disclaimerText">Les documents exigés ci-dessus sont donnés à titre indicatif et peuvent changer selon les consulats.</span> 
+          <a href="#contact" class="guide-contact-link" data-t="disclaimerLink">Contactez-nous pour plus de précisions.</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div></section>
+  <section class="contact" id="contact"><div class="wrap"><p class="kicker" data-t="contactKicker">Contact</p><h2 class="section-title" data-t="contactTitle">Parlons de votre prochain départ</h2><p class="contact-intro" data-t="contactIntro">Appelez-nous, écrivez-nous sur WhatsApp ou laissez un message : nous vous recontactons pour étudier votre projet.</p>
  <div class="contact-grid"><div class="boarding"><div class="boarding-head"><span class="mini-emblem">✧</span><b>WR GLOBAL CONSULTING VISA</b></div><div class="route"><div><small data-t="departure">Départ</small><strong data-t="routeCity">ALG</strong></div><span class="route-line"></span><div><small>&nbsp;</small><span class="destination" data-t="destination">International</span></div></div>
  <div class="details">
   <div class="detail"><span class="detail-icon">♙</span><div><b class="manager-name" dir="auto" data-t="teamLabel">Soyez les bienvenus</b></div></div>
