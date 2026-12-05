@@ -1018,6 +1018,115 @@ main > section#home.active {
 }
 </style>
 <script>
+  // === LOGIQUE DOSSIER VISA ===
+const dossierData = {
+  fr: {
+    countries: {
+      schengen: { name: 'Espace Schengen', flag: 'https://flagcdn.com/w40/eu.png', info: 'Format : Visa Sticker | Dépôt : Physique en centre' },
+      canada_uk: { name: 'Canada & UK', flag: 'https://flagcdn.com/w40/ca.png', info: 'Format : Sticker / AVE | Dépôt : En ligne / Physique' },
+      usa: { name: 'États-Unis', flag: 'https://flagcdn.com/w40/us.png', info: 'Format : Visa Sticker | Dépôt : Physique (Entretien)' },
+      golfe: { name: 'Pays du Golfe', flag: 'https://flagcdn.com/w40/ae.png', info: 'Format : E-Visa / Sticker | Dépôt : En ligne / Physique' },
+      chine: { name: 'Chine', flag: 'https://flagcdn.com/w40/cn.png', info: 'Format : Visa Sticker | Dépôt : Physique' },
+      japon: { name: 'Japon', flag: 'https://flagcdn.com/w40/jp.png', info: 'Format : Visa Sticker | Dépôt : Physique' },
+      thailande: { name: 'Thaïlande', flag: 'https://flagcdn.com/w40/th.png', info: 'Format : E-Visa | Dépôt : 100% en ligne' },
+      turquie: { name: 'Turquie', flag: 'https://flagcdn.com/w40/tr.png', info: 'Format : E-Visa / Sticker | Dépôt : En ligne / Physique' }
+    },
+    profiles: { etudiant: 'Étudiant', salarie: 'Salarié', commercant: 'Commerçant', retraite: 'Retraité', taxieur: 'Taxieur', sans_emploi: 'Sans emploi' },
+    visaTypes: { touristique: 'Touristique', famille: 'Visite familiale', affaire: 'Affaire', etude: 'Étude', immigration: 'Immigration', medicale: 'Médicale' },
+    docs: {}
+  },
+  ar: {
+    countries: {
+      schengen: { name: 'فضاء شنغن', flag: 'https://flagcdn.com/w40/eu.png', info: 'الشكل: ملصق تأشيرة | الإيداع: مادي في المركز' },
+      canada_uk: { name: 'كندا والمملكة المتحدة', flag: 'https://flagcdn.com/w40/ca.png', info: 'الشكل: ملصق / AVE | الإيداع: عبر الإنترنت / مادي' },
+      usa: { name: 'الولايات المتحدة', flag: 'https://flagcdn.com/w40/us.png', info: 'الشكل: ملصق تأشيرة | الإيداع: مادي (مقابلة)' },
+      golfe: { name: 'دول الخليج', flag: 'https://flagcdn.com/w40/ae.png', info: 'الشكل: تأشيرة إلكترونية / ملصق | الإيداع: عبر الإنترنت / مادي' },
+      chine: { name: 'الصين', flag: 'https://flagcdn.com/w40/cn.png', info: 'الشكل: ملصق تأشيرة | الإيداع: مادي' },
+      japon: { name: 'اليابان', flag: 'https://flagcdn.com/w40/jp.png', info: 'الشكل: ملصق تأشيرة | الإيداع: مادي' },
+      thailande: { name: 'تايلاند', flag: 'https://flagcdn.com/w40/th.png', info: 'الشكل: تأشيرة إلكترونية | الإيداع: 100% عبر الإنترنت' },
+      turquie: { name: 'تركيا', flag: 'https://flagcdn.com/w40/tr.png', info: 'الشكل: تأشيرة إلكترونية / ملصق | الإيداع: عبر الإنترنت / مادي' }
+    },
+    profiles: { etudiant: 'طالب', salarie: 'موظف', commercant: 'تاجر', retraite: 'متقاعد', taxieur: 'سائق سيارة أجرة', sans_emploi: 'بدون عمل' },
+    visaTypes: { touristique: 'سياحة', famille: 'زيارة عائلية', affaire: 'أعمال', etude: 'دراسة', immigration: 'هجرة', medicale: 'علاجية' },
+    docs: {}
+  }
+};
+
+let currentCountry = null;
+let currentProfile = null;
+let currentVisaType = null;
+
+function renderDossier() {
+  const d = DATA[lang];
+  const g = dossierData[lang];
+  
+  document.querySelectorAll('[data-t^="dossier"], [data-t^="step"], [data-t="disclaimerText"], [data-t="disclaimerLink"]').forEach(el => {
+    if(d[el.dataset.t]) el.textContent = d[el.dataset.t];
+  });
+
+  const cContainer = document.getElementById('countryOptions');
+  if(cContainer) {
+    cContainer.innerHTML = Object.entries(g.countries).map(([key, data]) => 
+      `<button class="guide-btn ${currentCountry === key ? 'active' : ''}" onclick="selectCountry('${key}')"><img src="${data.flag}" alt="${data.name}"> ${data.name}</button>`
+    ).join('');
+  }
+
+  const infoBlock = document.getElementById('countryInfo');
+  if (infoBlock) {
+    if (currentCountry) {
+      infoBlock.innerHTML = `<strong>ℹ️ ${g.countries[currentCountry].name} :</strong> ${g.countries[currentCountry].info}`;
+      infoBlock.style.display = 'block';
+    } else {
+      infoBlock.style.display = 'none';
+    }
+  }
+
+  const pStep = document.getElementById('profileStep');
+  if (pStep) {
+    if (currentCountry) {
+      pStep.style.display = 'block';
+      document.getElementById('profileOptions').innerHTML = Object.entries(g.profiles).map(([key, name]) => 
+        `<button class="guide-btn ${currentProfile === key ? 'active' : ''}" onclick="selectProfile('${key}')">${name}</button>`
+      ).join('');
+    } else {
+      pStep.style.display = 'none';
+    }
+  }
+
+  const vStep = document.getElementById('visaTypeStep');
+  if (vStep) {
+    if (currentProfile) {
+      vStep.style.display = 'block';
+      document.getElementById('visaTypeOptions').innerHTML = Object.entries(g.visaTypes).map(([key, name]) => 
+        `<button class="guide-btn ${currentVisaType === key ? 'active' : ''}" onclick="selectVisaType('${key}')">${name}</button>`
+      ).join('');
+    } else {
+      vStep.style.display = 'none';
+    }
+  }
+
+  const resBlock = document.getElementById('documentsResult');
+  if (resBlock) {
+    if (currentVisaType) {
+      const key = `${currentCountry}_${currentProfile}_${currentVisaType}`;
+      const docs = g.docs[key] || [
+        lang === 'fr' ? "La liste détaillée pour ce profil est en cours de mise à jour." : "القائمة التفصيلية لهذا الملف قيد التحديث.",
+        lang === 'fr' ? "Veuillez nous contacter pour obtenir la liste exacte." : "يرجى الاتصال بنا للحصول على القائمة الدقيقة."
+      ];
+      document.getElementById('docList').innerHTML = docs.map(doc => `<li>${doc}</li>`).join('');
+      resBlock.style.display = 'block';
+    } else {
+      resBlock.style.display = 'none';
+    }
+  }
+}
+
+window.selectCountry = function(key) { currentCountry = key; currentProfile = null; currentVisaType = null; renderDossier(); }
+window.selectProfile = function(key) { currentProfile = key; currentVisaType = null; renderDossier(); }
+window.selectVisaType = function(key) { currentVisaType = key; renderDossier(); }
+renderDossier();
+</script>
+<script>
 /* === SWIPE INTERACTIF V5 - SUIT LE DOIGT === */
 document.addEventListener('DOMContentLoaded', () => {
   const sections = ['home', 'about', 'services', 'contact'];
