@@ -1123,15 +1123,16 @@ function renderDossier() {
 }
 function scrollDossierTo(elementId) {
   if (window.matchMedia('(max-width: 700px)').matches) {
-    requestAnimationFrame(() => {
+    setTimeout(() => {
       const target = document.getElementById(elementId);
       if (target) {
-        target.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start'
+        const top = target.getBoundingClientRect().top + window.scrollY - 20;
+        window.scrollTo({
+          top: top,
+          behavior: 'smooth'
         });
       }
-    });
+    }, 150);
   }
 }
 window.selectCountry = function(key) { currentCountry = key; currentProfile = null; currentVisaType = null; renderDossier(); scrollDossierTo('profileStep'); }
