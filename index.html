@@ -912,7 +912,8 @@ document.getElementById('footerServices').innerHTML=d.services.map(v=>`<li><a hr
 document.getElementById('marqueeTrack').innerHTML=[...d.services,...d.services,...d.services,...d.services].map(v=>`<span>${v[0]}　<i>✈</i></span>`).join('');
 document.querySelectorAll('[data-service]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const i=+a.dataset.service;document.getElementById('c-service').value=String(i);document.getElementById('serviceName').value=d.services[i][0];showPanel('contact')}));
 const sel=document.getElementById('c-service');const old=sel.value;sel.innerHTML=`<option value="">${d.choose}</option>`+d.services.map((v,i)=>`<option value="${i}">${v[0]}</option>`).join('')+`<option value="other">${d.other}</option>`;if(old)sel.value=old;
-['heroWhatsApp','cardWhatsApp','floatWhatsApp'].forEach(id=>document.getElementById(id).href=waLink());document.getElementById('floatWhatsApp').setAttribute('aria-label',d.waLabel);
+['heroWhatsApp','cardWhatsApp','floatWhatsApp'].forEach(id=>{const el=document.getElementById(id);if(el)el.href=waLink()});const floatBtn = document.getElementById('floatWhatsApp');
+if (floatBtn) floatBtn.setAttribute('aria-label', d.waLabel);
 document.getElementById('menuToggle').textContent='☰';document.getElementById('mobileNav').innerHTML='';
 }
 const panelIds=['home','about','services','contact'];
