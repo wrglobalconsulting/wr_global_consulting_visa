@@ -1127,16 +1127,30 @@ function scrollDossierTo(elementId) {
       const target = document.getElementById(elementId);
       if (!target) return;
 
-      const top = target.getBoundingClientRect().top + window.scrollY - 20;
-      const bottom = top + target.offsetHeight;
-      const visibleHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      const isFirefox = /firefox/i.test(navigator.userAgent);
 
-      window.scrollTo({
-        top: bottom > window.scrollY + visibleHeight
-          ? bottom - visibleHeight + 20
-          : top,
-        behavior: 'smooth'
-      });
+      function finalScroll() {
+        const top = target.getBoundingClientRect().top + window.scrollY - 20;
+        const bottom = top + target.offsetHeight;
+        const visibleHeight = window.visualViewport
+          ? window.visualViewport.height
+          : window.innerHeight;
+
+        window.scrollTo({
+          top: bottom > window.scrollY + visibleHeight
+            ? bottom - visibleHeight + 20
+            : top,
+          behavior: 'smooth'
+        });
+      }
+
+      if (isFirefox) {
+        const top = target.getBoundingClientRect().top + window.scrollY - 20;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+        setTimeout(finalScroll, 500);
+      } else {
+        finalScroll();
+      }
     }, 150);
   }
 }
