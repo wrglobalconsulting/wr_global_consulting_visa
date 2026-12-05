@@ -1068,8 +1068,8 @@ function renderDossier() {
   const cContainer = document.getElementById('countryOptions');
   if(cContainer) {
     cContainer.innerHTML = Object.entries(g.countries).map(([key, data]) => 
-      `<button class="guide-btn ${currentCountry === key ? 'active' : ''}" onclick="selectCountry('${key}')"><img src="${data.flag}" alt="${data.name}"> ${data.name}</button>`
-    ).join('');
+  `<button class="guide-btn ${currentCountry === key ? 'active' : ''}" onclick="selectCountry('${key}')">${(data.flags || [data.flag]).map(flag => `<img src="${flag}" alt="${data.name}">`).join('')} ${data.name}</button>`
+).join('');
   }
 
   const infoBlock = document.getElementById('countryInfo');
