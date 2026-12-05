@@ -504,7 +504,7 @@ textarea.field{min-height:64px}
  header{padding:8px 0}
  .headrow{gap:8px;flex-wrap:nowrap}
  .brand{gap:7px;min-width:0;flex:1}
- .brand svg{width:34px;height:34px}
+   .brand svg{width:34px;height:34px}
  .brand-name b{font-size:12px}.brand-name small{font-size:7px;letter-spacing:.2em}
  .nav{display:flex;gap:clamp(5px,1.5vw,12px);flex:0 1 auto;min-width:0}
  .nav a{font-size:clamp(9px,2.4vw,12px);padding:8px 0}
@@ -755,12 +755,13 @@ html[dir="rtl"] .contact .route > div:last-child {
     font-size:7px;
     letter-spacing:.08em;
   }
+  
 </style> 
 </head>
 <body>
 <header id="header">
  <div class="wrap headrow">
-  <nav class="nav" aria-label="Navigation"><a href="#home" data-i="home">Accueil</a><a href="#about" data-i="about">À propos</a><a href="#services" data-i="services">Nos services</a><a href="#dossier" data-i="dossier">Dossier Visa</a><a href="#contact" data-i="contact">Contact</a></nav>
+ <nav class="nav" aria-label="Navigation"><a href="#home" data-i="home">Accueil</a><a href="#about" data-i="about">À propos</a><a href="#services" data-i="services">Nos services</a><a href="#dossier" data-i="dossier">Dossier Visa</a><a href="#contact" data-i="contact">Contact</a></nav>
   <div class="head-actions"><div class="lang" id="langSwitch" role="group" aria-label="Langue"><button class="active" data-lang="fr" aria-pressed="true">FR</button><button data-lang="ar" aria-pressed="false">عربي</button></div></div>
   <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false">☰</button>
  </div>
@@ -805,7 +806,7 @@ html[dir="rtl"] .contact .route > div:last-child {
   <p class="kicker" data-t="dossierKicker">Dossier Visa</p>
   <h2 class="section-title" data-t="dossierTitle">Préparez votre dossier</h2>
   <p class="contact-intro" data-t="dossierIntro">Sélectionnez votre destination pour connaître les conditions et les documents à fournir.</p>
-
+  
   <div class="dossier-container">
     <!-- ÉTAPE 1 : PAYS -->
     <div class="dossier-step">
@@ -841,7 +842,7 @@ html[dir="rtl"] .contact .route > div:last-child {
     </div>
   </div>
 </div></section>
-  <section class="contact" id="contact"><div class="wrap"><p class="kicker" data-t="contactKicker">Contact</p><h2 class="section-title" data-t="contactTitle">Parlons de votre prochain départ</h2><p class="contact-intro" data-t="contactIntro">Appelez-nous, écrivez-nous sur WhatsApp ou laissez un message : nous vous recontactons pour étudier votre projet.</p>
+<section class="contact" id="contact"><div class="wrap"><p class="kicker" data-t="contactKicker">Contact</p><h2 class="section-title" data-t="contactTitle">Parlons de votre prochain départ</h2><p class="contact-intro" data-t="contactIntro">Appelez-nous, écrivez-nous sur WhatsApp ou laissez un message : nous vous recontactons pour étudier votre projet.</p>
  <div class="contact-grid"><div class="boarding"><div class="boarding-head"><span class="mini-emblem">✧</span><b>WR GLOBAL CONSULTING VISA</b></div><div class="route"><div><small data-t="departure">Départ</small><strong data-t="routeCity">ALG</strong></div><span class="route-line"></span><div><small>&nbsp;</small><span class="destination" data-t="destination">International</span></div></div>
  <div class="details">
   <div class="detail"><span class="detail-icon">♙</span><div><b class="manager-name" dir="auto" data-t="teamLabel">Soyez les bienvenus</b></div></div>
@@ -863,7 +864,7 @@ Voir sur Google Maps
     </a>
   </div>
 </div>
-  <div class="detail"><span class="detail-icon">⌕</span><div><small data-t="phone">Téléphone</small><a href="tel:+213770126144" dir="ltr">0770 12 61 44</a></div></div>
+   <div class="detail"><span class="detail-icon">⌕</span><div><small data-t="phone">Téléphone</small><a href="tel:+213770126144" dir="ltr">0770 12 61 44</a></div></div>
   <div class="detail"><span class="detail-icon">✉</span><div><small data-t="email">E-mail</small><a href="mailto:wr.consultingvisa@gmail.com">wr.consultingvisa@gmail.com</a></div></div>
  </div><div class="boarding-foot"><a class="whatsapp-link" id="cardWhatsApp" target="_blank" rel="noopener">
 <span>
@@ -892,8 +893,8 @@ Voir sur Google Maps
 <footer><div class="wrap"><div class="footer-grid"><div><div class="brand"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="none" stroke="#c8a96a"/><ellipse cx="32" cy="32" rx="9" ry="22" fill="none" stroke="#c8a96a"/><path d="M10 26h44M10 38h44" stroke="#c8a96a"/><text x="32" y="37" text-anchor="middle" fill="#e6d3a3" font-family="serif" font-size="15">WR</text></svg><span class="brand-name"><b>WR GLOBAL</b><small>CONSULTING VISA</small></span></div><p class="footer-tag" data-t="tagline">Votre partenaire de confiance pour vos projets à l'international.</p></div><div class="footer-col"><p class="kicker" data-t="servicesKicker">Nos services</p><ul id="footerServices"></ul></div><div class="footer-col"><p class="kicker" data-t="contactKicker">Contact</p><ul><li data-t="managementTeam">Soyez les bienvenus</li><li data-t="addressValue">Ouled Belhadj, Saoula, Alger, Algérie</li><li><a href="tel:+213770126144" dir="ltr">0770 12 61 44</a></li><li><a href="mailto:wr.consultingvisa@gmail.com">wr.consultingvisa@gmail.com</a></li></ul></div></div><div class="copyright">© <span id="year"></span> WR Global Consulting Visa. <span data-t="rights">Tous droits réservés.</span></div></div></footer>
 <script>
 const DATA={
-fr:{nav:['Accueil','À propos','Nos services','Contact'],heroEyebrow:'Assistance voyage & visa',slogan:"Votre partenaire de confiance pour vos projets à l'international.",lead:'Nous préparons chaque étape de votre départ avec rigueur et discrétion.',ctaServices:'Découvrir nos services',ctaWhatsapp:'Écrire sur WhatsApp',based:'Saoula · Alger · Algérie',scroll:'Défiler',aboutKicker:'À propos',aboutTitle:'Un bureau à taille humaine, ouvert sur le monde',aboutP1:'Installée à Ouled Belhadj, Saoula, Alger, WR Global Consulting Visa accompagne particuliers, familles et professionnels dans leurs démarches de voyage et de visa.',aboutP2:"Notre méthode est simple : écouter votre projet, préparer un dossier clair et complet, puis rester à vos côtés jusqu'au départ.",managerRole:"Directeur général",teamLabel:"Soyez les bienvenus",values:[['Écoute','Un interlocuteur unique qui prend le temps de comprendre votre projet.'],['Rigueur','Des dossiers vérifiés pièce par pièce avant chaque dépôt.'],['Suivi',"Un accompagnement jusqu'au départ, par téléphone ou WhatsApp."]],servicesKicker:'Nos services',servicesTitle:'Six services pour un départ serein',servicesIntro:'Nous mettons notre expertise à votre service à travers un accompagnement personnalisé et un suivi attentif à chaque étape de votre dossier, garantissant une préparation conforme aux plus hauts standards de rigueur et de professionnalisme.',ask:'Demander ce service',services:[['RDV Visa',"Prise de rendez-vous auprès des centres de dépôt et accompagnement jusqu'au jour de votre rendez-vous."],['Formulaires','Remplissage soigné de vos formulaires de demande de visa, vérifiés avant chaque dépôt.'],['Réservation Hôtel',"Réservations d'hôtel adaptées à votre séjour et aux exigences de votre dossier."],["Billets d'Avion","Recherche et émission de billets d'avion selon vos dates et votre destination."],['Assurance Voyage','Souscription d’une assurance voyage conforme aux exigences de votre demande.'],['Visa Électronique','Constitution et suivi de vos demandes de visa électronique, en ligne et sans déplacement.']],contactKicker:'Contact',contactTitle:'Parlons de votre prochain départ',contactIntro:'Appelez-nous, écrivez-nous sur WhatsApp ou laissez un message : nous vous recontactons pour étudier votre projet.',departure:'Départ',routeCity:'ALG',destination:'International',address:'Adresse',addressValue:'Ouled Belhadj, Saoula, Alger, Algérie',phone:'Téléphone',email:'E-mail',whatsapp:'WhatsApp',formTitle:'Envoyer une demande',fName:'Nom complet',fPhone:'Téléphone',fEmail:'E-mail',optional:'(facultatif)',fService:'Service souhaité',choose:'Choisir un service',other:'Autre demande',fMessage:'Votre message',fSend:'Envoyer la demande',tagline:"Votre partenaire de confiance pour vos projets à l'international.",rights:'Tous droits réservés.',wa:'Bonjour WR Global Consulting Visa, je souhaite des informations sur vos services.',waLabel:'Nous contacter sur WhatsApp',dossier:'Dossier Visa',dossierKicker:'Dossier Visa',dossierTitle:'Préparez votre dossier',dossierIntro:'Sélectionnez votre destination pour connaître les conditions et les documents à fournir.',step1:'1. Votre destination',step2:'2. Votre profil',step3:'3. Type de visa',step4:'Documents requis',disclaimerText:'Les documents exigés ci-dessus sont donnés à titre indicatif et peuvent changer selon les consulats.',disclaimerLink:'Contactez-nous pour plus de précisions.'},
-ar:{nav:['الرئيسية','من نحن','خدماتنا','اتصل بنا'],heroEyebrow:'مساعدة في السفر والتأشيرات',slogan:'شريككم الموثوق لمشاريعكم على الصعيد الدولي.',lead:'نحضّر كل مرحلة من سفركم بدقة وسرية.',ctaServices:'اكتشفوا خدماتنا',ctaWhatsapp:'راسلونا عبر واتساب',based:'السحاولة · الجزائر العاصمة · الجزائر',scroll:'تصفّح',aboutKicker:'من نحن',aboutTitle:'مكتب قريب منكم، منفتح على العالم',aboutP1:'انطلاقاً من أولاد بلحاج بسحاولة، الجزائر العاصمة، يرافق WR Global Consulting Visa الأفراد والعائلات والمهنيين في إجراءات السفر والتأشيرة.',aboutP2:'منهجنا بسيط: الإصغاء إلى مشروعكم، إعداد  ملف واضح وكامل، ثم البقاء إلى جانبكم حتى موعد السفر.',managerRole:'المدير العام',teamLabel:'مرحبا بكم',values:[['الإصغاء','محاور واحد يأخذ الوقت الكافي لفهم مشروعكم.'],['الدقة','ملفات تُراجَع وثيقةً بوثيقة قبل كل إيداع.'],['المتابعة','مرافقة حتى موعد السفر، عبر الهاتف أو واتساب.']],servicesKicker:'خدماتنا',servicesTitle:'ست خدمات لسفر مطمئن',servicesIntro:'نضع خبرتنا في خدمتكم من خلال مرافقة شخصية ومتابعة دقيقة لكل مرحلة من مراحل ملفكم، بما يضمن إعداده وفق أعلى معايير الدقة والاحترافية.',ask:'اطلب هذه الخدمة',services:[['موعد التأشيرة','حجز موعدكم لدى مراكز إيداع الملفات ومرافقتكم حتى يوم الموعد.'],['الاستمارات','ملء استمارات طلب التأشيرة بعناية ومراجعتها قبل كل إيداع.'],['حجز الفنادق','حجوزات فندقية تتناسب مع إقامتكم و متطلبات ملفكم.'],['تذاكر الطيران','البحث عن تذاكر الطيران وإصدارها حسب تواريخكم ووجهتكم.'],['تأمين السفر','اكتتاب تأمين سفر دولي مطابق لمتطلباتكم.'],['التأشيرة الإلكترونية','إعداد طلبات التأشيرة الإلكترونية ومتابعتها عبر الإنترنت دون عناء التنقل.']],contactKicker:'اتصل بنا',contactTitle:'لنتحدث عن سفركم القادم',contactIntro:'اتصلوا بنا، راسلونا عبر واتساب أو اتركوا رسالة، وسنعاود الاتصال بكم لدراسة مشروعكم.',departure:'الانطلاق',routeCity:'الجزائر',destination:'دولي',address:'العنوان',addressValue:'أولاد بلحاج، سحاولة، الجزائر العاصمة، الجزائر',phone:'الهاتف',email:'البريد الإلكتروني',whatsapp:'واتساب',formTitle:'أرسلوا طلبكم',fName:'الاسم الكامل',fPhone:'الهاتف',fEmail:'البريد الإلكتروني',optional:'اختياري',fService:'الخدمة المطلوبة',choose:'اختر خدمة',other:'طلب آخر',fMessage:'رسالتكم',fSend:'إرسال الطلب',tagline:'شريككم الموثوق لمشاريعكم على الصعيد الدولي.',rights:'جميع الحقوق محفوظة.',wa:'مرحباً WR Global Consulting Visa، أرغب في الحصول على معلومات حول خدماتكم.',waLabel:'تواصلوا معنا عبر واتساب',dossier:'ملف التأشيرة',dossierKicker:'ملف التأشيرة',dossierTitle:'جهّزوا ملفكم بكل سهولة',dossierIntro:'اختاروا الوجهة لمعرفة الشروط والوثائق المطلوبة.',step1:'1. وجهتكم',step2:'2. ملفكم',step3:'3. نوع التأشيرة',step4:'الوثائق المطلوبة',disclaimerText:'الوثائق المذكورة أعلاه إرشادية وقابلة للتغيير حسب القنصليات.',disclaimerLink:'اتصلوا بنا لمزيد من المعلومات.'}
+fr:{nav:['Accueil','À propos','Nos services','Dossier Visa','Contact'],heroEyebrow:'Assistance voyage & visa',slogan:"Votre partenaire de confiance pour vos projets à l'international.",lead:'Nous préparons chaque étape de votre départ avec rigueur et discrétion.',ctaServices:'Découvrir nos services',ctaWhatsapp:'Écrire sur WhatsApp',based:'Saoula · Alger · Algérie',scroll:'Défiler',aboutKicker:'À propos',aboutTitle:'Un bureau à taille humaine, ouvert sur le monde',aboutP1:'Installée à Ouled Belhadj, Saoula, Alger, WR Global Consulting Visa accompagne particuliers, familles et professionnels dans leurs démarches de voyage et de visa.',aboutP2:"Notre méthode est simple : écouter votre projet, préparer un dossier clair et complet, puis rester à vos côtés jusqu'au départ.",managerRole:"Directeur général",teamLabel:"Soyez les bienvenus",values:[['Écoute','Un interlocuteur unique qui prend le temps de comprendre votre projet.'],['Rigueur','Des dossiers vérifiés pièce par pièce avant chaque dépôt.'],['Suivi',"Un accompagnement jusqu'au départ, par téléphone ou WhatsApp."]],servicesKicker:'Nos services',servicesTitle:'Six services pour un départ serein',servicesIntro:'Nous mettons notre expertise à votre service à travers un accompagnement personnalisé et un suivi attentif à chaque étape de votre dossier, garantissant une préparation conforme aux plus hauts standards de rigueur et de professionnalisme.',ask:'Demander ce service',services:[['RDV Visa',"Prise de rendez-vous auprès des centres de dépôt et accompagnement jusqu'au jour de votre rendez-vous."],['Formulaires','Remplissage soigné de vos formulaires de demande de visa, vérifiés avant chaque dépôt.'],['Réservation Hôtel',"Réservations d'hôtel adaptées à votre séjour et aux exigences de votre dossier."],["Billets d'Avion","Recherche et émission de billets d'avion selon vos dates et votre destination."],['Assurance Voyage','Souscription d’une assurance voyage conforme aux exigences de votre demande.'],['Visa Électronique','Constitution et suivi de vos demandes de visa électronique, en ligne et sans déplacement.']],contactKicker:'Contact',contactTitle:'Parlons de votre prochain départ',contactIntro:'Appelez-nous, écrivez-nous sur WhatsApp ou laissez un message : nous vous recontactons pour étudier votre projet.',departure:'Départ',routeCity:'ALG',destination:'International',address:'Adresse',addressValue:'Ouled Belhadj, Saoula, Alger, Algérie',phone:'Téléphone',email:'E-mail',whatsapp:'WhatsApp',formTitle:'Envoyer une demande',fName:'Nom complet',fPhone:'Téléphone',fEmail:'E-mail',optional:'(facultatif)',fService:'Service souhaité',choose:'Choisir un service',other:'Autre demande',fMessage:'Votre message',fSend:'Envoyer la demande',tagline:"Votre partenaire de confiance pour vos projets à l'international.",rights:'Tous droits réservés.',wa:'Bonjour WR Global Consulting Visa, je souhaite des informations sur vos services.',waLabel:'Nous contacter sur WhatsApp',dossier:'Dossier Visa', dossierKicker:'Dossier Visa', dossierTitle:'Préparez votre dossier', dossierIntro:'Sélectionnez votre destination pour connaître les conditions et les documents à fournir.', step1:'1. Votre destination', step2:'2. Votre profil', step3:'3. Type de visa', step4:'Documents requis', disclaimerText:'Les documents exigés ci-dessus sont donnés à titre indicatif et peuvent changer selon les consulats.', disclaimerLink:'Contactez-nous pour plus de précisions.'},
+ar:{nav:['الرئيسية','من نحن','خدماتنا','ملف التأشيرة','اتصل بنا'],heroEyebrow:'مساعدة في السفر والتأشيرات',slogan:'شريككم الموثوق لمشاريعكم على الصعيد الدولي.',lead:'نحضّر كل مرحلة من سفركم بدقة وسرية.',ctaServices:'اكتشفوا خدماتنا',ctaWhatsapp:'راسلونا عبر واتساب',based:'السحاولة · الجزائر العاصمة · الجزائر',scroll:'تصفّح',aboutKicker:'من نحن',aboutTitle:'مكتب قريب منكم، منفتح على العالم',aboutP1:'انطلاقاً من أولاد بلحاج بسحاولة، الجزائر العاصمة، يرافق WR Global Consulting Visa الأفراد والعائلات والمهنيين في إجراءات السفر والتأشيرة.',aboutP2:'منهجنا بسيط: الإصغاء إلى مشروعكم، إعداد  ملف واضح وكامل، ثم البقاء إلى جانبكم حتى موعد السفر.',managerRole:'المدير العام',teamLabel:'مرحبا بكم',values:[['الإصغاء','محاور واحد يأخذ الوقت الكافي لفهم مشروعكم.'],['الدقة','ملفات تُراجَع وثيقةً بوثيقة قبل كل إيداع.'],['المتابعة','مرافقة حتى موعد السفر، عبر الهاتف أو واتساب.']],servicesKicker:'خدماتنا',servicesTitle:'ست خدمات لسفر مطمئن',servicesIntro:'نضع خبرتنا في خدمتكم من خلال مرافقة شخصية ومتابعة دقيقة لكل مرحلة من مراحل ملفكم، بما يضمن إعداده وفق أعلى معايير الدقة والاحترافية.',ask:'اطلب هذه الخدمة',services:[['موعد التأشيرة','حجز موعدكم لدى مراكز إيداع الملفات ومرافقتكم حتى يوم الموعد.'],['الاستمارات','ملء استمارات طلب التأشيرة بعناية ومراجعتها قبل كل إيداع.'],['حجز الفنادق','حجوزات فندقية تتناسب مع إقامتكم و متطلبات ملفكم.'],['تذاكر الطيران','البحث عن تذاكر الطيران وإصدارها حسب تواريخكم ووجهتكم.'],['تأمين السفر','اكتتاب تأمين سفر دولي مطابق لمتطلباتكم.'],['التأشيرة الإلكترونية','إعداد طلبات التأشيرة الإلكترونية ومتابعتها عبر الإنترنت دون عناء التنقل.']],contactKicker:'اتصل بنا',contactTitle:'لنتحدث عن سفركم القادم',contactIntro:'اتصلوا بنا، راسلونا عبر واتساب أو اتركوا رسالة، وسنعاود الاتصال بكم لدراسة مشروعكم.',departure:'الانطلاق',routeCity:'الجزائر',destination:'دولي',address:'العنوان',addressValue:'أولاد بلحاج، سحاولة، الجزائر العاصمة، الجزائر',phone:'الهاتف',email:'البريد الإلكتروني',whatsapp:'واتساب',formTitle:'أرسلوا طلبكم',fName:'الاسم الكامل',fPhone:'الهاتف',fEmail:'البريد الإلكتروني',optional:'اختياري',fService:'الخدمة المطلوبة',choose:'اختر خدمة',other:'طلب آخر',fMessage:'رسالتكم',fSend:'إرسال الطلب',tagline:'شريككم الموثوق لمشاريعكم على الصعيد الدولي.',rights:'جميع الحقوق محفوظة.',wa:'مرحباً WR Global Consulting Visa، أرغب في الحصول على معلومات حول خدماتكم.',waLabel:'تواصلوا معنا عبر واتساب',dossier:'ملف التأشيرة', dossierKicker:'ملف التأشيرة', dossierTitle:'جهّزوا ملفكم بكل سهولة', dossierIntro:'اختاروا الوجهة لمعرفة الشروط والوثائق المطلوبة.', step1:'1. وجهتكم', step2:'2. ملفكم', step3:'3. نوع التأشيرة', step4:'الوثائق المطلوبة', disclaimerText:'الوثائق المذكورة أعلاه إرشادية وقابلة للتغيير حسب القنصليات.', disclaimerLink:'اتصلوا بنا لمزيد من المعلومات.'}
 };
 const paths=[
 '<rect x="5" y="7" width="22" height="20" rx="1.5"/><path d="M5 13h22M11 4.5v5M21 4.5v5m-9 10 3 3 6-6"/>',
@@ -906,7 +907,7 @@ const paths=[
 let lang=localStorage.getItem('siteLanguage')||'fr';
 function waLink(){return 'https://wa.me/213770126144?text='+encodeURIComponent(DATA[lang].wa)}
 function render(){const d=DATA[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(el=>{let k=el.dataset.t;if(d[k]!==undefined)el.textContent=d[k]});document.querySelectorAll('[data-i]').forEach((el,i)=>el.textContent=d.nav[i]);document.getElementById('heroImage').src=lang==='ar'?'img/hero-rtl.png':'img/hero.png';document.getElementById('langSwitch').classList.toggle('ar',lang==='ar');document.querySelectorAll('[data-lang]').forEach(b=>{b.classList.toggle('active',b.dataset.lang===lang);b.setAttribute('aria-pressed',b.dataset.lang===lang)});document.getElementById('formLanguage').value=lang;
-const vals=document.getElementById('values');vals.innerHTML=d.values.map((v,i)=>`<li><em>0${i+1}</em><h3>${v[0]}</h3><p>${v[1]}</p></li>`).join('');
+                  const vals=document.getElementById('values');vals.innerHTML=d.values.map((v,i)=>`<li><em>0${i+1}</em><h3>${v[0]}</h3><p>${v[1]}</p></li>`).join('');
 const grid=document.getElementById('serviceGrid');grid.innerHTML=d.services.map((v,i)=>`<li class="service-card"><div class="service-top"><span class="number" dir="ltr">0${i+1}</span><span class="service-icon"><svg viewBox="0 0 32 32">${paths[i]}</svg></span></div><h3>${v[0]}</h3><p>${v[1]}</p><a href="#contact" data-service="${i}">${d.ask} <span>→</span></a></li>`).join('');
 document.getElementById('footerServices').innerHTML=d.services.map(v=>`<li><a href="#services">${v[0]}</a></li>`).join('');
 document.getElementById('marqueeTrack').innerHTML=[...d.services,...d.services,...d.services,...d.services].map(v=>`<span>${v[0]}　<i>✈</i></span>`).join('');
@@ -982,7 +983,7 @@ main > section#home.active {
   margin-top: 0 !important;
   padding-top: 0 !important;
 }
-  /* === STYLE DOSSIER VISA === */
+/* === STYLE DOSSIER VISA === */
 .dossier { background: #070f1f !important; }
 .dossier-subtitle { font: 20px var(--display); color: var(--gold); margin: 20px 0 12px; }
 .guide-options { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -1006,7 +1007,7 @@ main > section#home.active {
 .guide-disclaimer { border-top: 1px solid #c8a96a33; padding-top: 15px; margin-top: 15px; }
 .guide-disclaimer p { font-size: 12px; color: #fdfbf699; margin: 0; line-height: 1.5; }
 .guide-contact-link { color: var(--gold); text-decoration: underline; font-weight: 500; }
-.guide-contact-link:hover { color: var(--gold-light); }
+  .guide-contact-link:hover { color: var(--gold-light); }
 
 @media screen and (max-width: 700px) {
   .guide-btn { font-size: 11px; padding: 6px 10px; }
@@ -1018,7 +1019,7 @@ main > section#home.active {
 }
 </style>
 <script>
-  // === LOGIQUE DOSSIER VISA ===
+// === LOGIQUE DOSSIER VISA ===
 const dossierData = {
   fr: {
     countries: {
@@ -1196,7 +1197,7 @@ document.addEventListener('DOMContentLoaded', () => {
         targetSection.style.width = '100%';
         targetSection.style.height = '100%';
         targetSection.style.zIndex = '10';
-        targetSection.style.transition = 'none';
+                targetSection.style.transition = 'none';
         targetSection.style.opacity = '1';
       } else {
         targetSection = null;
@@ -1269,6 +1270,4 @@ targetSection.style.transition = 'transform 0.18s cubic-bezier(0.22, 1, 0.36, 1)
 </script>
 </body>
 </html>
-
-
-
+ 
