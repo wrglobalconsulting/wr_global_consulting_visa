@@ -1141,12 +1141,18 @@ const visibleBottom = vv
 
 const visibleHeight = Math.max(0, visibleBottom - visibleTop);
 
-        window.scrollTo({
-          top: bottom > window.scrollY + visibleHeight
-            ? bottom - visibleHeight + 20
-            : top,
-          behavior: 'smooth'
-        });
+        const targetTop = target.getBoundingClientRect().top + window.scrollY;
+const targetBottom = targetTop + target.offsetHeight;
+
+const visiblePageTop = window.scrollY + visibleTop;
+const visiblePageBottom = window.scrollY + visibleBottom;
+
+window.scrollTo({
+  top: targetBottom > visiblePageBottom
+    ? targetBottom - visibleBottom + 20
+    : targetTop - visibleTop - 20,
+  behavior: 'smooth'
+});
       }
 
       if (isFirefox) {
