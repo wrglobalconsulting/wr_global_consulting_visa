@@ -1134,7 +1134,7 @@ function scrollDossierTo(elementId) {
     });
   }
 }
-window.selectCountry = function(key) { currentCountry = key; currentProfile = null; currentVisaType = null; renderDossier(); }
+window.selectCountry = function(key) { currentCountry = key; currentProfile = null; currentVisaType = null; renderDossier(); scrollDossierTo('profileStep'); }
 window.selectProfile = function(key) { currentProfile = key; currentVisaType = null; renderDossier(); }
 window.selectVisaType = function(key) { currentVisaType = key; renderDossier(); }
 renderDossier();
