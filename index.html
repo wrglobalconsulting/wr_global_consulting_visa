@@ -1121,7 +1121,19 @@ function renderDossier() {
     }
   }
 }
-
+function scrollDossierTo(elementId) {
+  if (window.matchMedia('(max-width: 700px)').matches) {
+    requestAnimationFrame(() => {
+      const target = document.getElementById(elementId);
+      if (target) {
+        target.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    });
+  }
+}
 window.selectCountry = function(key) { currentCountry = key; currentProfile = null; currentVisaType = null; renderDossier(); }
 window.selectProfile = function(key) { currentProfile = key; currentVisaType = null; renderDossier(); }
 window.selectVisaType = function(key) { currentVisaType = key; renderDossier(); }
