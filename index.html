@@ -1145,8 +1145,9 @@ function scrollDossierTo(elementId) {
       }
 
       if (isFirefox) {
-  window.scrollBy({ top: 1, behavior: 'instant' });
-  setTimeout(finalScroll, 150);
+  const top = target.getBoundingClientRect().top + window.scrollY - 20;
+  window.scrollTo({ top: top, behavior: 'smooth' });
+  setTimeout(finalScroll, 500);
 } else {
   finalScroll();
 }
