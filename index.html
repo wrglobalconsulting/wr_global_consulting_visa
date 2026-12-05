@@ -1132,9 +1132,14 @@ function scrollDossierTo(elementId) {
       function finalScroll() {
         const top = target.getBoundingClientRect().top + window.scrollY - 20;
         const bottom = top + target.offsetHeight;
-        const visibleHeight = window.visualViewport
-          ? window.visualViewport.height
-          : window.innerHeight;
+        const vv = window.visualViewport;
+
+const visibleTop = vv ? Math.max(0, vv.offsetTop) : 0;
+const visibleBottom = vv
+  ? Math.min(window.innerHeight, vv.offsetTop + vv.height)
+  : window.innerHeight;
+
+const visibleHeight = Math.max(0, visibleBottom - visibleTop);
 
         window.scrollTo({
           top: bottom > window.scrollY + visibleHeight
