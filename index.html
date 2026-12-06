@@ -1199,7 +1199,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   mainElement.addEventListener('touchstart', (e) => {
     if (isAnimating) return; 
-    
+    if (isPageZoomed()) {
+  isSwiping = false;
+  currentSection = null;
+  targetSection = null;
+  return;
+  }
     touchStartX = e.changedTouches[0].screenX;
     touchStartY = e.changedTouches[0].screenY;
     isSwiping = false;
