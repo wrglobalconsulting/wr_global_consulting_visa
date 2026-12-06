@@ -1175,6 +1175,11 @@ window.selectVisaType = function(key) { currentVisaType = key; renderDossier(); 
 renderDossier();
 </script>
 <script>
+  function isPageZoomed() {
+  const vv = window.visualViewport;
+  if (!vv) return false;
+  return vv.scale > 1.05;
+  }
 /* === SWIPE INTERACTIF V5 - SUIT LE DOIGT === */
 document.addEventListener('DOMContentLoaded', () => {
   const sections = ['home', 'about', 'services', 'dossier', 'contact'];
