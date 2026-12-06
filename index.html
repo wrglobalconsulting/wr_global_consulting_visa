@@ -1193,12 +1193,6 @@ document.addEventListener('DOMContentLoaded', () => {
   mainElement.style.overflow = 'hidden';
 
   mainElement.addEventListener('touchstart', (e) => {
-    if (e.touches.length > 1) {
-      isSwiping = false;
-      targetSection = null;
-      currentSection = null;
-      return;
-    }
     if (isAnimating) return; 
     
     touchStartX = e.changedTouches[0].screenX;
