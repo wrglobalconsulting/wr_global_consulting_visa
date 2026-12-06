@@ -1225,7 +1225,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   mainElement.addEventListener('touchmove', (e) => {
     if (isAnimating || !currentSection) return;
-
+if (isPageZoomed()) {
+  if (isSwiping && targetSection) {
+    targetSection.style.display = 'none';
+    targetSection.style = '';
+    targetSection = null;
+    isSwiping = false;
+    currentSection = null;
+  }
+  return;
+  }
     const currentX = e.changedTouches[0].screenX;
     const currentY = e.changedTouches[0].screenY;
     const dX = currentX - touchStartX;
