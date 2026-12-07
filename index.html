@@ -1088,6 +1088,121 @@ let currentVisaType = null;
   ]
 }
     ;
+  const documentsProfil = {
+
+  etudiant: {
+    fr: [
+      "Certificat de scolarité",
+      "Fiche familiale en français",
+      "Acte de naissance en français",
+      "Compte en euros"
+    ],
+    ar: [
+      "شهادة مدرسية",
+      "شهادة عائلية بالفرنسية",
+      "شهادة ميلاد بالفرنسية",
+      "حساب باليورو"
+    ]
+  },
+
+  salarie: {
+    fr: [
+      "Attestation de travail",
+      "03 fiches de paie",
+      "Attestation d'affiliation CNAS",
+      "Compte en dinars (banque ou CCP)",
+      "Compte en euros"
+    ],
+    ar: [
+      "شهادة عمل",
+      "03 كشوف راتب",
+      "شهادة انتساب CNAS",
+      "حساب بالدينار",
+      "حساب باليورو"
+    ]
+  },
+
+  commercant: {
+    fr: [
+      "Registre de commerce",
+      "Mise à jour CASNOS",
+      "C20 avec chiffre d'affaires",
+      "Compte en dinars (banque ou CCP)",
+      "Compte en euros"
+    ],
+    ar: [
+      "السجل التجاري",
+      "تحيين CASNOS",
+      "C20 مع رقم الأعمال",
+      "حساب بالدينار",
+      "حساب باليورو"
+    ]
+  },
+
+  retraite: {
+    fr: [
+      "Attestation de revenu CNR",
+      "Compte en dinars (banque ou CCP)",
+      "Compte en euros"
+    ],
+    ar: [
+      "شهادة دخل CNR",
+      "حساب بالدينار",
+      "حساب باليورو"
+    ]
+  },
+
+  agriculteur: {
+    fr: [
+      "Carte d'agriculteur",
+      "Fiche signalétique",
+      "Compte bancaire (dinars)"
+    ],
+    ar: [
+      "بطاقة فلاح",
+      "بطاقة معلومات",
+      "حساب بنكي بالدينار"
+    ]
+  },
+
+  artiste: {
+    fr: [
+      "Carte professionnelle ONDA",
+      "Compte bancaire (dinars)"
+    ],
+    ar: [
+      "بطاقة مهنية ONDA",
+      "حساب بنكي بالدينار"
+    ]
+  },
+
+  taxieur: {
+    fr: [
+      "Permis de place",
+      "Mise à jour CASNOS",
+      "C20",
+      "Compte bancaire (dinars)"
+    ],
+    ar: [
+      "رخصة الاستغلال",
+      "تحيين CASNOS",
+      "C20",
+      "حساب بنكي بالدينار"
+    ]
+  },
+
+  sans_emploi: {
+    fr: [
+      "Justificatif de prise en charge",
+      "Justificatifs financiers du garant"
+    ],
+    ar: [
+      "شهادة تكفل",
+      "إثباتات مالية للكفيل"
+    ]
+  }
+
+};
 
 function renderDossier() {
   const d = DATA[lang];
@@ -1367,3 +1482,4 @@ targetSection.style.transition = 'transform 0.18s cubic-bezier(0.22, 1, 0.36, 1)
 </body>
 </html>
  
+
