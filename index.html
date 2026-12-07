@@ -1272,11 +1272,33 @@ function renderDossier() {
   const resBlock = document.getElementById('documentsResult');
   if (resBlock) {
     if (currentVisaType) {
-      const key = `${currentCountry}_${currentProfile}_${currentVisaType}`;
-      const docs = g.docs[key] || [
-        lang === 'fr' ? "La liste détaillée pour ce profil est en cours de mise à jour." : "القائمة التفصيلية لهذا الملف قيد التحديث.",
-        lang === 'fr' ? "Veuillez nous contacter pour obtenir la liste exacte." : "يرجى الاتصال بنا للحصول على القائمة الدقيقة."
-      ];
+      let docs = [];
+
+docs.push(...documentsBase[lang]);
+
+if (documentsProfil[currentProfile]) {
+  docs.push(...documentsProfil[currentProfile][lang]);
+}
+
+if (documentsPays[currentCountry]) {
+  docs.push(...documentsPays[currentCountry][lang]);
+}
+
+if (docs.length === 0) {
+
+  docs = lang === "fr"
+
+    ? [
+        "La liste détaillée pour ce profil est en cours de mise à jour.",
+        "Veuillez nous contacter pour obtenir la liste exacte."
+      ]
+
+    : [
+        "القائمة التفصيلية لهذا الملف قيد التحديث.",
+        "يرجى الاتصال بنا للحصول على القائمة الدقيقة."
+   
+    ];
+  }
       document.getElementById('docList').innerHTML = docs.map(doc => `<li>${doc}</li>`).join('');
       resBlock.style.display = 'block';
     } else {
