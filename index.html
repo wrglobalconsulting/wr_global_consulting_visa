@@ -1068,6 +1068,26 @@ const dossierData = {
 let currentCountry = null;
 let currentProfile = null;
 let currentVisaType = null;
+  const documentsBase = {
+  fr: [
+    "Passeport",
+    "02 photos d'identité",
+    "Formulaire de demande",
+    "Réservation d'hôtel ou justificatif d'hébergement",
+    "Assurance voyage",
+    "Billet d'avion (télex)"
+  ],
+
+  ar: [
+    "جواز السفر",
+    "صورتان شمسيتان",
+    "استمارة طلب التأشيرة",
+    "حجز فندقي أو شهادة إيواء",
+    "تأمين السفر",
+    "تذكرة الطائرة"
+  ]
+}
+    ;
 
 function renderDossier() {
   const d = DATA[lang];
