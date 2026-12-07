@@ -1203,6 +1203,22 @@ let currentVisaType = null;
   }
 
 };
+  const documentsPays = {
+
+  canada_uk: {
+    fr: [
+      "Carte grise (si disponible)",
+      "Acte de propriété (si disponible)",
+      "Justificatifs de biens"
+    ],
+
+    ar: [
+      "البطاقة الرمادية إن وجدت",
+      "عقد ملكية إن وجد",
+      "إثباتات الممتلكات"
+    ]
+  }
+};
 
 function renderDossier() {
   const d = DATA[lang];
