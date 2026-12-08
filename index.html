@@ -511,8 +511,10 @@ main>section>.wrap{width:min(1180px,calc(100% - 48px));max-height:100%;margin:au
 .hero.active{display:flex!important}
 .hero .wrap {
   width: min(1180px, calc(100% - 48px));
-  margin-top: 25vh;
-  position: relative;
+  position: absolute;
+  top: 15vh; /* <--- C'est cette valeur qui règle la hauteur. */
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 2;
 }
 .hero-content{max-width:760px}
