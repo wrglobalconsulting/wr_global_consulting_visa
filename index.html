@@ -317,13 +317,13 @@ main > section.active:not(#home) > .wrap {
   }
   .hero-bg {
 position: absolute;
-top: 80px; /* Colle le Monument juste sous le menu. Ajuste en px si ton menu est plus grand sur mobile */
+top: 0;
 left: 0;
 width: 100%;
-height: auto; /* Garde les proportions intactes */
+height: auto;
 object-fit: contain;
-object-position: top center; /* L'image s'affiche à partir du haut */
-z-index: 1; /* L'image passe devant le fond bleu */
+object-position: top center;
+z-index: 1;
   }
   /* 1. Fond bleu nuit très foncé partout (html, body, main, accueil) */
 html, body, main, main > section#home.active {
