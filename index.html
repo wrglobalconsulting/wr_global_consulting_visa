@@ -520,7 +520,13 @@ main>section>.wrap{width:min(1180px,calc(100% - 48px));max-height:100%;margin:au
   flex-direction: column;
   align-items: center; /* Force le centrage du logo */
 }
-.hero-content{max-width:760px}
+.hero-content{
+  max-width: 760px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
 .hero .based{margin-top:clamp(18px,3vh,40px)}
 .marquee,body>footer{display:none!important}
 .about{background:#070F1F!important;color:var(--pearl)!important}
