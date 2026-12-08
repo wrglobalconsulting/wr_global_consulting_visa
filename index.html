@@ -509,7 +509,12 @@ main>section.active{display:flex!important;align-items:center}
 main>section>.wrap{width:min(1180px,calc(100% - 48px));max-height:100%;margin:auto}
 .hero{padding:0!important}
 .hero.active{display:flex!important}
-.hero .wrap{width:min(1180px,calc(100% - 48px))}
+.hero .wrap {
+  width: min(1180px, calc(100% - 48px));
+  margin-top: 35vh;
+  position: relative;
+  z-index: 2;
+}
 .hero-content{max-width:760px}
 .hero .based{margin-top:clamp(18px,3vh,40px)}
 .marquee,body>footer{display:none!important}
