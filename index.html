@@ -1073,7 +1073,7 @@ document.querySelectorAll('[data-lang]').forEach(b=>{b.classList.toggle('active'
                   document.querySelectorAll('[data-t]').forEach(el=>{let k=el.dataset.t;if(d[k]!==undefined){if(k==='lead'){el.innerHTML=d[k]}else{el.textContent=d[k]}}});
                   document.querySelectorAll('[data-i]').forEach((el,i)=>el.textContent=d.nav[i]);
                   //document.getElementById('heroImage').src=lang==='ar'?'img/hero-rtl.png':'img/hero.png';
-                  document.getElementById('langSwitch').classList.toggle('ar',lang==='ar');document.querySelectorAll('[data-lang]').forEach(b=>{b.classList.toggle('active',b.dataset.lang===lang);b.setAttribute('aria-pressed',b.dataset.lang===lang)});document.getElementById('formLanguage').value=lang;
+                  document.getElementById('formLanguage').value=lang;
                   const vals=document.getElementById('values');vals.innerHTML=d.values.map((v,i)=>`<li><em>0${i+1}</em><h3>${v[0]}</h3><p>${v[1]}</p></li>`).join('');
 const grid=document.getElementById('serviceGrid');grid.innerHTML=d.services.map((v,i)=>`<li class="service-card"><div class="service-top"><span class="number" dir="ltr">0${i+1}</span><span class="service-icon"><svg viewBox="0 0 32 32">${paths[i]}</svg></span></div><h3>${v[0]}</h3><p>${v[1]}</p><a href="#contact" data-service="${i}">${d.ask} <span>→</span></a></li>`).join('');
 document.getElementById('footerServices').innerHTML=d.services.map(v=>`<li><a href="#services">${v[0]}</a></li>`).join('');
