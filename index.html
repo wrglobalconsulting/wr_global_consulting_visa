@@ -1126,36 +1126,11 @@ html, body, main, main > section#home.active {
 
 /* 2. La page d'accueil prend EXACTEMENT la hauteur de l'écran */
 main > section#home.active {
-  height: 100svh !important;
   min-height: 100svh !important;
+  height: auto !important; /* <-- On laisse la page grandir si besoin */
   position: relative !important;
-  padding-bottom: 0 !important;
-  overflow: hidden !important;
-}
-
-/* 3. On place le texte "SAOULA..." tout en bas de l'écran */
-#home .based {
-  position: absolute !important;
-  bottom: 40px !important; 
-  left: 0 !important;
-  right: 0 !important;
-  width: 100% !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border-top: none !important;
-  display: flex !important;
-  justify-content: center !important;
-  z-index: 10 !important;
-}
-
-#home .hero-copyright {
-  position: absolute !important;
-  bottom: 10px !important; 
-  left: 0;
-  right: 0;
-  width: 100%;
-  text-align: center;
-  z-index: 10;
+  padding-bottom: 120px !important; /* <-- On crée un espace de 120px en bas pour les textes */
+  overflow: visible !important; /* <-- On enlève le "hidden" qui cache les textes */
 }
 /* 4. On s'assure que le texte reste bien centré */
 #home .based span {
