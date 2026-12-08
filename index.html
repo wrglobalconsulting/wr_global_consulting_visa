@@ -1129,26 +1129,26 @@ main > section#home.active {
 
 /* 3. On place le texte "SAOULA..." tout en bas de l'écran */
 #home .based {
-  position: absolute !important;
-  bottom: 20px !important; /* Colle le texte à 45px du bord inférieur de l'écran */
+  position: fixed !important; /* On le fixe aussi */
+  bottom: 35px !important; /* 35px du bord (donc 25px au-dessus du copyright) */
   left: 0 !important;
   right: 0 !important;
   width: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
-  border-top: none !important; /* Enlève la ligne grise */
+  border-top: none !important;
   display: flex !important;
   justify-content: center !important;
   z-index: 10 !important;
 }
-#home .hero-copyright{
-    position:absolute !important;
-    bottom: 0px !important;
-    left:0;
-    right:0;
-    width:100%;
-    text-align:center;
-    z-index:10;
+#home .hero-copyright {
+  position: fixed !important; /* On le fixe par rapport à l'écran */
+  bottom: 10px !important; /* 10px du vrai bord de l'écran */
+  left: 0;
+  right: 0;
+  width: 100%;
+  text-align: center;
+  z-index: 10;
 }
 /* 4. On s'assure que le texte reste bien centré */
 #home .based span {
