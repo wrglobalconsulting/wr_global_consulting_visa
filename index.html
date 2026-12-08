@@ -512,10 +512,13 @@ main>section>.wrap{width:min(1180px,calc(100% - 48px));max-height:100%;margin:au
 .hero .wrap {
   width: min(1180px, calc(100% - 48px));
   position: absolute;
-  top: 15vh; /* <--- C'est cette valeur qui règle la hauteur. */
+  top: 18vh; /* <-- Essaie 16vh, 18vh ou 20vh. Si le logo chevauche le Monument, augmente (ex: 20vh). S'il y a un trou, diminue (ex: 15vh). */
   left: 50%;
   transform: translateX(-50%);
   z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Force le centrage du logo */
 }
 .hero-content{max-width:760px}
 .hero .based{margin-top:clamp(18px,3vh,40px)}
