@@ -1423,14 +1423,30 @@ function renderDossier() {
     if (currentVisaType) {
       let docs = [];
 
-docs.push(...documentsBase[lang]);
+if (currentCountry === 'schengen' || currentCountry === 'canada_uk') {
 
-if (documentsProfil[currentProfile]) {
-  docs.push(...documentsProfil[currentProfile][lang]);
-}
+  docs.push(...documentsBase[lang]);
 
-if (documentsPays[currentCountry]) {
-  docs.push(...documentsPays[currentCountry][lang]);
+  if (documentsProfil[currentProfile]) {
+    docs.push(...documentsProfil[currentProfile][lang]);
+  }
+
+  if (documentsPays[currentCountry]) {
+    docs.push(...documentsPays[currentCountry][lang]);
+  }
+
+} else {
+
+  docs = lang === 'fr'
+    ? [
+        "Dossier spécifique en cours de mise à jour.",
+        "Contactez-nous pour connaître les documents actuellement exigés."
+      ]
+    : [
+        "الملف الخاص بهذه الوجهة قيد التحديث.",
+        "يرجى الاتصال بنا لمعرفة الوثائق المطلوبة حالياً."
+    
+    ];
 }
 
 if (docs.length === 0) {
